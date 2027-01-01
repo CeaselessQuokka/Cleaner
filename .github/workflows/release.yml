@@ -1,0 +1,49 @@
+name: Release
+
+# Checks every push and pull request. On main, a version in wally.toml that is not on Wally yet is published and tagged.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency: release-${{ github.ref }}
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Rokit
+        run: |
+          curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+          echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+
+      - name: Install tools (rokit.toml)
+        run: rokit install --no-trust-check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check
+        run: bash scripts/check.sh
+
+      - name: Publish a new version
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          WALLY_TOKEN: ${{ secrets.WALLY_TOKEN }}
+        run: |
+          name=$(sed -n 's/^name = "\(.*\)"/\1/p' wally.toml)
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' wally.toml)
+          if curl -s "https://api.wally.run/v1/package-metadata/$name" | grep -q "\"version\":\"$version\""; then
+            echo "$name $version is already on Wally"
+            exit 0
+          fi
+          wally login --token "$WALLY_TOKEN"
+          wally publish
+          git tag "v$version"
+          git push origin "v$version"

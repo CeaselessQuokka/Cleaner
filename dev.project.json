@@ -1,0 +1,17 @@
+{
+	"name": "CleanerDev",
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"Packages": {
+				"$className": "Folder",
+				"$path": {
+					"optional": "Packages"
+				},
+				"Cleaner": {
+					"$path": "src"
+				}
+			}
+		}
+	}
+}

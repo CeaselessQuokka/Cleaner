@@ -1,0 +1,6 @@
+[tools]
+Rojo = "rojo-rbx/rojo@7.8.0"
+StyLua = "JohnnyMorganz/StyLua@2.7.0"
+Luau-Lsp = "JohnnyMorganz/luau-lsp@1.70.1"
+Wally = "UpliftGames/wally@0.3.2"
+Wally-Package-Types = "JohnnyMorganz/wally-package-types@1.7.0"

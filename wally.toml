@@ -1,0 +1,11 @@
+[package]
+name = "ceaselessquokka/cleaner"
+description = "A typed cleanup manager for Roblox, like Trove, Maid and Janitor, that never throws or yields while cleaning"
+version = "1.0.0"
+license = "MIT"
+authors = ["DeMiStudios"]
+realm = "shared"
+registry = "https://github.com/UpliftGames/wally-index"
+exclude = ["scripts", "Packages", "dev.project.json", "rokit.toml", "stylua.toml", "sourcemap.json", "*.lock"]
+
+[dependencies]

@@ -1,0 +1,19 @@
+# Rojo / tooling outputs
+sourcemap.json
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.lock
+
+# Packages
+Packages/
+DevPackages/
+ServerPackages/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Roblox type definitions and builds
+.cache/
