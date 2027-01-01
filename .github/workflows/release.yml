@@ -43,6 +43,10 @@ jobs:
             echo "$name $version is already on Wally"
             exit 0
           fi
+          if [ -z "$WALLY_TOKEN" ]; then
+            echo "::error::Add the WALLY_TOKEN secret (the token in ~/.wally/auth.toml after wally login)"
+            exit 1
+          fi
           wally login --token "$WALLY_TOKEN"
           wally publish
           git tag "v$version"
