@@ -1,6 +1,7 @@
 name: Release
 
-# Checks every push and pull request. On main, a version in wally.toml that is not on Wally yet is published and tagged.
+# Checks every push and pull request. On main, with a WALLY_TOKEN secret, a version in wally.toml that is not on Wally yet
+# is published and tagged; without the secret, publish it by hand (README.md, Releasing).
 
 on:
   push:
@@ -44,8 +45,8 @@ jobs:
             exit 0
           fi
           if [ -z "$WALLY_TOKEN" ]; then
-            echo "::error::Add the WALLY_TOKEN secret (the token in ~/.wally/auth.toml after wally login)"
-            exit 1
+            echo "::notice::$name $version is not on Wally yet: run wally publish, or add the WALLY_TOKEN secret"
+            exit 0
           fi
           wally login --token "$WALLY_TOKEN"
           wally publish

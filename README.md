@@ -43,5 +43,8 @@ AnimationTracks are stopped and Tweens cancelled a frame before they are destroy
 
 ## Releasing
 
-Raise `version` in `wally.toml`, note the change in `CHANGELOG.md`, and push to `main`. The Release workflow checks the
-package, publishes the new version to Wally and tags it. `bash scripts/check.sh` runs the same checks locally.
+1. Raise `version` in `wally.toml` and note the change in `CHANGELOG.md`.
+2. Run `bash scripts/check.sh`, then commit and push. GitHub runs the same checks.
+3. Run `wally publish` in this folder (`wally login` first if it asks).
+
+With a `WALLY_TOKEN` secret in the repo's Actions settings, GitHub publishes and tags new versions by itself.
